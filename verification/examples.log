@@ -1,0 +1,10 @@
+a=1 b=3 order=12 alpha=4 cap=4
+a=2 b=3 order=16 alpha=5 cap=5
+a=3 b=3 order=20 alpha=6 cap=6
+  without extra adjacencies: alpha=7, witness size=7
+a=1 b=4 order=17 alpha=5 cap=5
+a=2 b=4 order=21 alpha=6 cap=6
+a=3 b=4 order=25 alpha=7 cap=7
+a=4 b=4 order=31 alpha=8 cap=8
+  without extra adjacencies: alpha=9, witness size=9
+PASS: seven constructions and two negative controls.

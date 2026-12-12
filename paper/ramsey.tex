@@ -1,0 +1,368 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm]{geometry}
+\usepackage{xcolor,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={An Improved Composition Bound for Triangle Ramsey Numbers and Applications to Two Conjectures on the Chromatic Gap},pdfauthor={wuqingnoeyu-alt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\al}{\alpha}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\repo}{https://github.com/wuqingnoeyu-alt/ramsey-gap-and-perfect-numbers}
+\pagestyle{myheadings}
+\markboth{Triangle Ramsey numbers}{\small Triangle Ramsey numbers \hfill Composition and the chromatic gap\qquad}
+\raggedbottom
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries An Improved Composition Bound for Triangle\\[3pt]
+Ramsey Numbers and Applications to Two\\[3pt]
+Conjectures on the Chromatic Gap\par}
+\medskip
+{\large \href{\repo}{wuqingnoeyu-alt}}\par
+\smallskip
+{\small Research preprint \enspace$\cdot$\enspace 12 December 2026}
+\end{center}
+
+\begin{abstract}
+For $2\le s\le t$ and $t\ge4$ we prove
+\[
+ R(3,s+t-1)\ge R(3,s)+R(3,t)+s-1.
+\]
+The construction duplicates the endpoints of an edge and $s-2$ further
+vertices in the smaller graph. Two disjoint bipartite sets in the larger
+graph control the endpoints. An extra adjacency rule allows the remaining
+duplicates to be counted even when $s=t$. Taking $s=2$ gives a gap of at
+least four from $R(3,4)$ onwards. We deduce that the only Ramsey twins
+are $\{3,6\}$ and $\{6,9\}$ and that $10$ is the unique Ramsey-perfect
+number. These results give affirmative answers to Conjectures 3.24 and
+3.23 of Gy\'arf\'as, Seb\H{o} and Trotignon. Lean proofs accompany the paper.
+\end{abstract}
+
+\section{The bound and its context}
+All graphs are finite and simple. Write $\al(G)$ for the largest size of
+an independent set in $G$, and $R_t=R(3,t)$ for the least order forcing
+a triangle or an independent set of size $t$. We work with
+\[
+ f(c)=\max\{|V(G)|:G\text{ is triangle-free and }\al(G)\le c\}=R_{c+1}-1.
+\]
+Finiteness and the threshold interpretation are justified in Section~2.
+
+\begin{theorem}\label{main}
+For integers $1\le a\le b$ with $b\ge3$,
+\begin{equation}\label{gain}
+ f(a+b)\ge f(a)+f(b)+a+1.
+\end{equation}
+Equivalently, $R_{s+t-1}\ge R_s+R_t+s-1$ for $2\le s\le t$, $t\ge4$.
+\end{theorem}
+
+In the triangle case, Theorem~3 of Xu, Xie and Radziszowski
+\cite{XXR} gives the additive term $s-2$. Their common induced subgraph
+must then be independent. The related Theorem~3 of Xu, Shao and
+Radziszowski \cite{XSR} requires forbidden clique order at least four.
+Here we can duplicate adjacent vertices because we arrange disjoint
+cross-neighborhoods for their two classes. This gains one vertex over
+the stated triangle bound.
+
+For $s=2$ the gain yields $R_{t+1}\ge R_t+4$. Zhu, Xu and Radziszowski
+\cite[Corollary~6]{ZXR} obtained this step assuming some extremal graph is not bicritical.
+Here bicritical means that deleting any edge increases the independence
+number and adding any missing edge creates a triangle. Our argument
+also handles the case where every extremal graph is bicritical. A constant lower bound leaves both the divergence
+and the sublinearity questions of Erd\H{o}s and S\'os undecided
+\cite{ZXR,Survey}.
+
+\newpage
+\section{Extremal graphs and a pair of disjoint sets}
+Use $N(v)$ for the open neighborhood of $v$ and $N[v]=N(v)\cup\{v\}$.
+We first record the elementary estimates needed for the construction.
+\begin{lemma}\label{sizes}
+We have $f(0)=0$, $f(1)=2$, and
+\[
+ f(c)\le f(c-1)+c+1,\qquad f(c+1)\ge f(c)+3 \qquad(c\ge1).
+\]
+In particular $f(c)\ge 3c-1$ for $c\ge1$.
+\end{lemma}
+\begin{proof}
+Only the empty graph has independence number zero. In a nonempty
+triangle-free graph with $\al\le c$, every neighborhood is independent,
+so every degree is at most $c$. The graph outside $N[v]$ has independence
+number at most $c-1$, since one can add $v$. This proves the upper
+bound and finiteness by induction. Induced subgraphs of a maximizer
+realize every smaller order with the same cap, proving the threshold
+identity for $f$. A single edge gives $f(1)\ge2$, hence equality.
+
+Replace one vertex of a graph attaining $f(c)$ by a four-vertex path,
+joining both endpoints to its former neighbors. The endpoints are
+nonadjacent and the old neighborhood is independent, so there is no
+triangle. An independent set takes at most two path vertices. If it
+takes two, it takes an endpoint, so the two can be replaced by the old
+vertex. Otherwise it gains at most one over the cap $c$. This proves
+the lower step and hence the last assertion.
+\end{proof}
+
+\paragraph{Choosing the graphs.}
+For each $c\ge1$, minimize the edge count among graphs attaining $f(c)$.
+There is an edge since $f(c)>c$. Deleting any edge $uv$ produces an
+independent set of size $c+1$, necessarily containing both endpoints.
+Thus in the original graph there are $c-1$ mutually independent vertices
+outside $N[u]\cup N[v]$. This observation applies to \emph{every} edge
+of the chosen graph.
+
+\begin{lemma}\label{fork}
+Let $H$ be triangle-free with $\al(H)\le b$ and $2|V(H)|>5b$.
+There is an edge $x_0x_1$ such that, writing $\bar i=1-i$ and
+\[
+ X_i=N(x_i)\setminus\{x_{\bar i}\},\qquad
+ L=V(H)\setminus(N[x_0]\cup N[x_1]),
+\]
+one can choose $w_0,w_1\in X_0\cup X_1$ with
+$D_0\cap D_1=\varnothing$, where $D_i=L\cap N(w_i)$.
+\end{lemma}
+\begin{proof}
+Take a maximum independent set $A$ and put $B=V(H)\setminus A$.
+Every vertex of $B$ meets $A$ by an edge. At most $|A|$ vertices have
+exactly one neighbor there. Indeed, two with the same unique neighbor
+could replace it, since they cannot be adjacent. If all degrees were at
+most two, counting the edges between the sets would give
+$2|B|-|A|\le 2|A|$, contrary to $2|V(H)|>5b$.
+
+Choose a vertex $c$ with distinct neighbors $y,u,v$. Try roots $c,y$
+and take $u,v$ as the two $w$'s. If they have a common neighbor $z$
+in the resulting $L$, change the roots to $c,u$ and take $v,z$.
+These lie in the required union and are adjacent, so have no common
+neighbor anywhere. This proves the claim.
+\end{proof}
+
+\newpage
+\section{Duplicating an edge and independent vertices}
+Fix the roots and vertices of Lemma~\ref{fork}. The index on $w_i$ need
+not indicate which root it neighbors. Define
+\[
+ B_i=X_i\cup\{x_i\}\cup D_i\qquad(i=0,1).
+\]
+The sets $X_0,X_1$ are disjoint by triangle-freeness, and both avoid
+the roots and $L$. Hence $B_0,B_1$ are disjoint. Each is the union of
+two independent sets, $X_i$ and $\{x_i\}\cup D_i$.
+
+\begin{lemma}\label{avoid}
+If an independent set $U$ in $H$ misses $B_i$, then $|U|+1\le b$.
+\end{lemma}
+\begin{proof}
+If $x_{\bar i}\notin U$, add $x_i$. Otherwise remove $x_{\bar i}$.
+The remaining vertices lie in $L\setminus D_i$, since they avoid $X_i$
+and cannot neighbor $x_{\bar i}$. Choose $j$ such that $w_i\in X_j$.
+Add both $w_i$ and $x_{\bar j}$. These are distinct nonadjacent
+neighbors of $x_j$. Neither belongs to the remaining set or has a
+neighbor in it. The net increase is one in both cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose disjoint edge-minimal maximizers $K,H$ for $a,b$ as in Section~2.
+Since $2f(b)\ge6b-2>5b$, Lemma~\ref{fork} applies to $H$.
+In $K$ choose an edge $u_0u_1$ and $a-1$ independent vertices
+$y_1,\ldots,y_{a-1}$ nonadjacent to both ends. For the chosen root
+edge of $H$ the same deletion argument supplies $b-1$ independent
+vertices in $L$. Select $a-1$ of these and call them $z_1,\ldots,z_{a-1}$.
+
+Replace each $u_i$ and each $y_j$ by two nonadjacent copies. Leave all
+other classes single. Join two classes completely precisely when their
+originals are adjacent in $K$. Keep $H$ unchanged. The entire list of
+cross-edges is given by the following neighborhoods in $H$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Original & First copy & Second copy\\
+\midrule
+$u_i$ & $X_i$ & $\{x_i\}\cup D_i$\\[2pt]
+$y_j$ & $N(z_j)$ & $\{z_j\}\cup\{x_{\bar i}:i\in\{0,1\},\ z_j\in D_i\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every entry is independent. In the last entry at most one root is
+included, and $z_j$ is remote from both roots. Thus a triangle cannot
+use two vertices of $H$ and one copy. Among duplicated classes only
+the two endpoint classes are adjacent, and their cross-neighborhoods
+$B_0,B_1$ are disjoint. This excludes a triangle using just one vertex
+of $H$. Any triangle on the expanded $K$ side would project to one
+in $K$.
+
+Let $I$ be independent in the result. Set $T=I\cap V(H)$, and let $P$
+be the set of originals of the selected vertices on the other side.
+Then $P$ is independent in $K$. Let $J$ consist of the indices $j$
+for which both copies of $y_j$ were selected. Let $\delta$ count
+endpoint classes taken twice. The endpoint classes are completely
+joined, so $\delta\le1$, and
+\begin{equation}\label{count}
+ |I|=|P|+|T|+|J|+\delta,\qquad |P|\le a .
+\end{equation}
+\newpage
+For every $j\in J$, the set $T$ avoids $N[z_j]$. Hence
+\[
+ U=T\cup\{z_j:j\in J\}
+ \quad\text{is independent in }H,\qquad |U|=|T|+|J|.
+\]
+It remains to show $|U|+\delta\le b$. This is immediate if $\delta=0$.
+Otherwise both copies of some $u_i$ were taken, so $T$ misses $B_i$.
+There are two possibilities.
+\begin{itemize}
+\item If $x_{\bar i}\notin T$, then $U$ still avoids $N[x_i]$ because
+all added vertices lie in $L$. Add $x_i$ to $U$.
+\item If $x_{\bar i}\in T$, no $z_j$ for $j\in J$ can belong to $D_i$.
+Indeed, the second copy of $y_j$ would be adjacent to
+$x_{\bar i}$. Thus $U$ still misses $B_i$, and Lemma~\ref{avoid} applies.
+\end{itemize}
+Both cases give $|U|+1\le b$. By \eqref{count}, $|I|\le a+b$.
+There are $2+(a-1)$ extra vertices, proving \eqref{gain}.
+Substituting $a=s-1$ and $b=t-1$ gives the Ramsey formulation.
+\end{proof}
+
+\paragraph{Why the extra adjacency matters.}
+Suppose $a=b$ and replace the bottom right entry of the table by
+$\{z_j\}$ alone. Select $x_1$, both copies of $u_0$, and both copies
+of every $y_j$. This set is independent because $x_1$ lies outside $B_0$ and
+every $N[z_j]$. Its size is $1+2+2(a-1)=2a+1$. Thus the unmodified
+closed neighborhoods would fail even if one counted the projection
+exactly.
+
+\section{The two chromatic-gap conjectures}
+Gy\'arf\'as, Seb\H{o} and Trotignon \cite{GST} study the difference
+between the clique cover number and the independence number, equivalently
+the chromatic number minus the clique number in the complement.
+They call two triangle Ramsey numbers at distance three \emph{Ramsey twins}.
+For clarity we also check the initial values.
+
+\begin{corollary}[Conjecture 3.24 of \cite{GST}]\label{twins}
+For $t\ge4$, $R_{t+1}-R_t\ge4$. The only Ramsey twins are
+$\{3,6\}$ and $\{6,9\}$.
+\end{corollary}
+\begin{proof}
+Set $a=1$ and $b=t-1$ in \eqref{gain} and use $f(1)=2$.
+Lemma~\ref{sizes} gives $f(2)=5$ and $8\le f(3)\le9$.
+If a graph of order nine attained $f(3)$, outside each closed
+neighborhood there would be at most five vertices. Every degree
+would be at least three and at most three, giving odd degree sum $27$.
+Hence $f(3)=8$, so $R_2=3$, $R_3=6$, $R_4=9$. The steps from $R_2$
+on are at least three, so skipping a term cannot give twins.
+Including $R_1=1$ adds no pair.
+\end{proof}
+
+\paragraph{The four new vertices in isolation.}
+One can also obtain the step directly from Lemma~\ref{avoid}. For
+$b=t-1\ge3$, take any maximizer $H$ for $b$ and add a disjoint
+$K_{2,2}$. Connect the two vertices on side $i$ to $X_i$ and
+$\{x_i\}\cup D_i$, respectively. The two sets are independent and
+$B_0,B_1$ are disjoint, so the graph remains triangle-free. An
+independent set using two new vertices takes a whole side and thus
+misses its $B_i$ in $H$, leaving room for at most $b-1$ old vertices.
+With at most one new vertex the bound $b+1$ is immediate. This special
+case needs no edge minimization.
+
+\paragraph{Range.}
+The unrestricted extension of Theorem~\ref{main} to $t<4$ would be
+false. At $(s,t)=(2,2)$ it requires $6\ge7$, and at $(2,3)$ it
+requires $9\ge10$.
+
+\newpage
+For $n\ge1$ put $h(n)=\min\{\al(G):G\text{ triangle-free of order }n\}$.
+The threshold identity gives, for $p\ge1$,
+\begin{equation}\label{inverse}
+ h(n)=p\quad\Longleftrightarrow\quad R_p\le n\le f(p).
+\end{equation}
+Following \cite{GST}, $n$ is \emph{Ramsey-perfect} if it is not an even
+Ramsey number and there are odd integers $u,v\ge5$ such that
+$n=u+v$ and $h(n)=h(u)+h(v)$. As such a sum is even, the exclusion
+is equivalent here to excluding all Ramsey numbers.
+
+\begin{corollary}[Conjecture 3.23 of \cite{GST}]\label{perfect}
+A number $n$ is Ramsey-perfect if and only if $n=10$.
+Equivalently, it is Ramsey-perfect if and only if $n$ is even and
+$n-1$ is the larger member of a pair of Ramsey twins.
+\end{corollary}
+\begin{proof}
+Suppose $n$ is Ramsey-perfect. Order the summands so that
+$p=h(u)\le q=h(v)$. Both are at least two since $f(1)=2$.
+If $q\ge3$, the upper step of Lemma~\ref{sizes} at $p$ and the
+composition theorem at $(p-1,q)$ give
+\begin{align*}
+ R_{p+q} &\le n=u+v\le f(p)+f(q)\\
+ &\le f(p-1)+p+1+f(q)\\
+ &\le f(p+q-1)+1=R_{p+q}.
+\end{align*}
+Here the first line uses \eqref{inverse} three times. The last inequality
+uses the full gain $p$ at $(p-1,q)$. Equality forces $n=R_{p+q}$,
+contrary to the exclusion. Thus $p=q=2$, and $5\le u,v\le f(2)=5$
+gives $n=10$.
+
+Conversely $h(5)=2$ and $h(10)=4$, since $f(3)=8$ and $f(4)\ge11$.
+Also $R_4=9<10<R_5$. Thus $5+5$ witnesses perfection.
+Finally the two possible larger twin members are $6$ and $9$ by
+Corollary~\ref{twins}. Only $9$ gives even $n$.
+\end{proof}
+
+\section{Scope of the formal verification}
+The accompanying \href{\repo/tree/main/lean}{Lean sources} define
+triangle-freeness and independent sets on Mathlib simple graphs.
+The extremal function is a bounded finite maximum. The theorem
+\code{canonical} proves its upper bound and attainment, and
+\code{ramsey\_threshold} identifies $R_t$ by its forcing property.
+The declarations \code{universal\_gain} and \code{composition} give
+both forms of Theorem~\ref{main}. Theorems \code{gap\_four},
+\code{twin\_values}, \code{perfect\_iff} and \code{gst\_323} cover
+the two corollaries, including the equivalence in the original
+Conjecture 3.23. The positive-order inverse is a relation with a
+unique value by \code{height\_unique}.
+
+The proofs use Lean 4.35.0-rc2 and a pinned Mathlib revision. The
+axiom audit permits only propositional extensionality, classical
+choice and quotient soundness. No numerical Ramsey table is assumed.
+The historical comparisons, correspondence to the published wording,
+additional direct proof of the four-vertex step and example without
+the extra adjacencies are discussed on paper only.
+
+\newpage
+\section*{Research and AI disclosure}
+This preprint is released under the GitHub handle shown on the title
+page. AI systems contributed substantially to developing the graph
+construction, deriving and checking the proofs, writing the Lean
+formalization, searching the literature and preparing the English text.
+The verification record is a computational replay and an AI-assisted
+mathematical review. The work has not undergone independent human peer
+review. We make no claim of priority.
+
+\begin{thebibliography}{9}
+\bibitem{GST}
+A. Gy\'arf\'as, A. Seb\H{o} and N. Trotignon,
+The chromatic gap and its extremes,
+\emph{J. Combin. Theory Ser. B} \textbf{102} (2012), 1155--1178.
+\doi{10.1016/j.jctb.2012.06.001}.
+
+\bibitem{Survey}
+S. P. Radziszowski,
+Small Ramsey numbers,
+\emph{Electron. J. Combin.}, Dynamic Survey DS1, revision 18
+(24 April 2026), in particular p.~12.
+\doi{10.37236/21}.
+
+\bibitem{XSR}
+X. Xu, Z. Shao and S. P. Radziszowski,
+More constructive lower bounds on classical Ramsey numbers,
+\emph{SIAM J. Discrete Math.} \textbf{25} (2011), 394--400.
+\doi{10.1137/10080868X}.
+
+\bibitem{XXR}
+X. Xu, Z. Xie and S. P. Radziszowski,
+A constructive approach for the lower bounds on the Ramsey numbers
+$R(s,t)$, \emph{J. Graph Theory} \textbf{47} (2004), 231--239.
+\doi{10.1002/jgt.20038}.
+
+\bibitem{ZXR}
+R. Zhu, X. Xu and S. P. Radziszowski,
+A small step forwards on the Erd\H{o}s--S\'os problem concerning
+the Ramsey numbers $R(3,k)$,
+\emph{Discrete Appl. Math.} \textbf{214} (2016), 216--221.
+\doi{10.1016/j.dam.2016.06.003}.
+\end{thebibliography}
+\end{document}

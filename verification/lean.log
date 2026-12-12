@@ -1,0 +1,58 @@
+Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+Compiled Merge.lean
+Compiled Supports.lean
+Compiled Extreme.lean
+Compiled Branches.lean
+Compiled Gain.lean
+Compiled Canonical.lean
+Compiled Twins.lean
+Compiled Perfect.lean
+Compiled Statements.lean
+'RamseyGap.read_contact' does not depend on any axioms
+'RamseyGap.no_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.project_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.opposite' depends on axioms: [propext]
+'RamseyGap.special_ind' does not depend on any axioms
+'RamseyGap.pad_ind' depends on axioms: [propext]
+'RamseyGap.specials_disjoint' does not depend on any axioms
+'RamseyGap.add_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.avoid_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.support_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.two_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.three_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.size_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.private_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.find_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.get_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.base_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.merge_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.restrict_tri' does not depend on any axioms
+'RamseyGap.push_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.remove_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.step_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.universal_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.f_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.f_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.f_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.extremal_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.f_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.gain_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.gap_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.R_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.twins_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.attainable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.height_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.sum_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.sum_forces_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.perfect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.gst_323' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.ramsey_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.twin_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGap.height_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 46 theorem declarations checked.

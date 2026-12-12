@@ -1,2 +1,32 @@
-# ramsey-gap-and-perfect-numbers
-An improved composition bound for triangle Ramsey numbers and applications to two conjectures on the chromatic gap. Research preprint, Lean 4 proofs and reproducible checks.
+# Triangle Ramsey numbers and the chromatic gap
+
+**[Read the paper (PDF)](paper/ramsey.pdf)** · [LaTeX](paper/ramsey.tex) · [Lean statements](lean/Statements.lean) · [Reproduce](REPRODUCE.md) · [Audit](verification/AUDIT.md)
+
+Research preprint, 12 December 2026 · Released by [wuqingnoeyu-alt](https://github.com/wuqingnoeyu-alt)
+
+For integers $2 \le s \le t$ with $t \ge 4$, the paper proves
+
+$$
+R(3,s+t-1) \ge R(3,s)+R(3,t)+s-1.
+$$
+
+This improves the additive term in the triangle case of [Xu, Xie and Radziszowski, Theorem 3](https://doi.org/10.1002/jgt.20038) by one in this range. The construction duplicates adjacent vertices while keeping their sets of neighbors in the other graph disjoint. Section 3 shows why the extra cross-edges for the remaining duplicates matter.
+
+## Consequences
+
+* Setting $s=2$ gives $R(3,t+1)-R(3,t)\ge 4$ for every $t\ge4$.
+* The only Ramsey twins are $\{3,6\}$ and $\{6,9\}$.
+* An integer $n$ is Ramsey-perfect exactly when $n=10$. Equivalently, $n$ is even and $n-1$ is the larger member of a twin pair.
+
+The last two conclusions answer Conjectures 3.24 and 3.23, respectively, in [Gyárfás, Sebő and Trotignon (2012)](https://doi.org/10.1016/j.jctb.2012.06.001). The bound gives no conclusion about divergence or sublinearity of the consecutive differences.
+
+## Verification
+
+The proof starts with finite simple graphs. It derives the small values used in the paper and requires no Ramsey table. See [the theorem map](verification/AUDIT.md), the [Lean replay](verification/lean.log) and the [finite examples](verification/examples.log). With the pinned Mathlib checkout prepared as in [REPRODUCE.md](REPRODUCE.md), run
+
+```sh
+bash verification/verify.sh /path/to/mathlib4
+python3 verification/examples.py
+```
+
+AI systems contributed to the mathematical arguments, Lean formalization, verification, literature review and writing. This is a preprint without independent human peer review. The [literature review](REFERENCES.md) documents comparisons and search limits. No priority claim is made.
