@@ -103,13 +103,20 @@ vertex. Otherwise it gains at most one over the cap $c$. This proves
 the lower step and hence the last assertion.
 \end{proof}
 
-\paragraph{Choosing the graphs.}
-For each $c\ge1$, minimize the edge count among graphs attaining $f(c)$.
-There is an edge since $f(c)>c$. Deleting any edge $uv$ produces an
-independent set of size $c+1$, necessarily containing both endpoints.
-Thus in the original graph there are $c-1$ mutually independent vertices
-outside $N[u]\cup N[v]$. This observation applies to \emph{every} edge
-of the chosen graph.
+\paragraph{Choosing the graphs for Theorem~\ref{main}.}
+For each $c\ge1$, choose a graph $G$ with the fewest edges among all
+triangle-free graphs on $f(c)$ vertices with $\al(G)\le c$.
+Since $f(c)>c$, $G$ has an edge. For \emph{any} edge $uv$, the graph
+$G-uv$ is still triangle-free and has the same order but one fewer edge.
+By minimality, $\al(G-uv)>c$. Choose an independent set of size $c+1$
+in $G-uv$. It must contain both $u$ and $v$, since otherwise it would
+be independent in $G$. The remaining $c-1$ vertices are independent
+in $G$ and lie outside $N[u]\cup N[v]$.
+
+Thus edge-minimality follows from our choice of $G$. We do not require
+edge-maximality or assume bicriticality. We cite \cite[Corollary~6]{ZXR}
+only for comparison. The direct four-vertex argument in Section~4 works
+for any graph attaining $f(b)$ with $b\ge3$ and needs neither condition.
 
 \begin{lemma}\label{fork}
 Let $H$ be triangle-free with $\al(H)\le b$ and $2|V(H)|>5b$.
