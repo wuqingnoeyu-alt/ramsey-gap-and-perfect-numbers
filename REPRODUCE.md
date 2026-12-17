@@ -52,7 +52,7 @@ python3 verification/extension.py > /tmp/ramsey-extension-$$.log
 diff -u verification/extension.log /tmp/ramsey-extension-$$.log
 ```
 
-For orders 4 to 7, test all labeled triangle-free graphs with a vertex of degree at least three. At order 8 additionally require independence number at most three. Each graph uses one deterministic choice of neighbors. The two counts are the direct and switched choices of the edge, respectively. These checks do not establish the universal proposition. For this revision the Python examples and extension checks were run; the Lean log is from the original repository replay.
+For orders 4 to 7, test all labeled triangle-free graphs with a vertex of degree at least three. At order 8 additionally require independence number at most three. Each graph uses one deterministic choice of neighbors. The two counts are the direct and switched choices of the edge, respectively. These checks do not establish the universal proposition. For v1.1 the full Lean replay reproduced the original log. Run python3 -B verification/cycle.py and compare its output with verification/cycle.log to check the corrected sources and the v1.0 counterexample.
 
 ## 5. Build the article
 

@@ -25,7 +25,7 @@ Conjectures on the Chromatic Gap\par}
 \href{https://orcid.org/0009-0001-5215-9481}{ORCID 0009-0001-5215-9481}\par
 \smallskip
 {\small Preprint \enspace$\cdot$\enspace 12 December 2026
-\enspace$\cdot$\enspace Revised 17 December 2026}
+\enspace$\cdot$\enspace v1.1, corrected 17 December 2026}
 \end{center}
 
 \begin{abstract}
@@ -287,7 +287,7 @@ was used only to find a vertex with three distinct neighbors.
 Starting at such a vertex, the second paragraph of its proof gives
 $x_0,x_1,w_0,w_1$ directly. Use $X_i,D_i,B_i$ as in Section~3.
 Keep every edge and nonedge of $H$. Add four vertices forming the
-cycle $p_0q_1p_1q_0p_0$ without diagonals. For each $i=0,1$, join
+cycle $p_0p_1q_0q_1p_0$ without diagonals. For each $i=0,1$, join
 $p_i$ to exactly $X_i$ in $H$, and $q_i$ to exactly $\{x_i\}\cup D_i$.
 
 \begin{center}
@@ -297,16 +297,16 @@ $p_i$ to exactly $X_i$ in $H$, and $q_i$ to exactly $\{x_i\}\cup D_i$.
 \put(120,14){\line(0,1){58}}\put(230,14){\line(0,1){58}}
 \put(120,14){\circle*{5}}\put(120,72){\circle*{5}}
 \put(230,14){\circle*{5}}\put(230,72){\circle*{5}}
-\put(128,58){$p_0$}\put(128,22){$q_0$}
-\put(211,58){$q_1$}\put(211,22){$p_1$}
+\put(128,58){$p_0$}\put(128,22){$q_1$}
+\put(211,58){$p_1$}\put(211,22){$q_0$}
 \multiput(82,14)(6,0){6}{\line(1,0){3}}
 \multiput(82,72)(6,0){6}{\line(1,0){3}}
 \multiput(235,14)(6,0){6}{\line(1,0){3}}
 \multiput(235,72)(6,0){6}{\line(1,0){3}}
 \put(6,61){\framebox(72,22){$X_0$}}
-\put(6,3){\framebox(72,22){$\{x_0\}\cup D_0$}}
-\put(272,61){\framebox(72,22){$\{x_1\}\cup D_1$}}
-\put(272,3){\framebox(72,22){$X_1$}}
+\put(6,3){\framebox(72,22){$\{x_1\}\cup D_1$}}
+\put(272,61){\framebox(72,22){$X_1$}}
+\put(272,3){\framebox(72,22){$\{x_0\}\cup D_0$}}
 \end{picture}\\
 {\small Each dashed line denotes all edges to the indicated set in $H$.}
 \end{center}
@@ -398,6 +398,15 @@ induced-extension proposition on page~5 and example without
 the extra adjacencies are discussed on paper only.
 
 \newpage
+\section*{Correction to version 1.0}
+On page~5 and in the two short notes, the cycle and diagram in
+\href{https://doi.org/10.5281/zenodo.25311491}{v1.0}
+joined $p_i$ to $q_i$ despite the proof treating them as nonadjacent.
+The corrected graph on the four new vertices is $K_{2,2}$ with parts
+$\{p_0,q_0\}$ and $\{p_1,q_1\}$. The old neighborhoods attached to
+each label are unchanged. The construction in Section~3 and the Lean
+sources already use these parts. The conclusions are unchanged.
+
 \section*{Research and AI disclosure}
 The \href{\repo/tree/22a37ede945cfa1360321d699e4ce4d88ecdd113}{source repository}
 records the earlier manuscript and the Lean development.

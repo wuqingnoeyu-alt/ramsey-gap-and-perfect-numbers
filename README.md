@@ -4,9 +4,11 @@
 
 [Zifan Yang](https://orcid.org/0009-0001-5215-9481) · Research preprint · Revised 17 December 2026
 
-**[Zenodo v1.0 · DOI 10.5281/zenodo.25311491](https://doi.org/10.5281/zenodo.25311491)** · [Supplement (ZIP)](paper/Ramsey-Supplement.zip)
+**Version 1.1 · [Correction and counterexample](ERRATUM.md)** — Please replace the earlier four-cycle diagram and the order of its vertices on page 5 and in both short notes. The composition theorem and its Lean proof are unchanged.
 
-This archive builds on [the repository snapshot](https://github.com/wuqingnoeyu-alt/ramsey-gap-and-perfect-numbers/tree/22a37ede945cfa1360321d699e4ce4d88ecdd113). The article and source in paper/ramsey.pdf and paper/ramsey.tex are the revised versions. The two short notes retain the repository username. The Lean files and archived Lean replay are unchanged.
+[All Zenodo versions](https://doi.org/10.5281/zenodo.25311490) · [Download the corrected supplement](paper/Ramsey-Supplement.zip)
+
+This archive builds on [the repository snapshot](https://github.com/wuqingnoeyu-alt/ramsey-gap-and-perfect-numbers/tree/22a37ede945cfa1360321d699e4ce4d88ecdd113). The article and source in paper/ramsey.pdf and paper/ramsey.tex are the revised versions. The two short notes are signed by Zifan Yang. The Lean sources are unchanged. A fresh replay reproduced the archived log byte for byte.
 
 A [contemporaneous proof](https://itsdavis.com/solved-conjectures/results/erdos-544-ramsey-gaps/) also gives the consecutive gap of four. Page 5 compares the two constructions and gives an induced extension with a diagram. This separate proposition is outside the Lean formalization. The finite checks in verification/extension.py cover 140,950 labeled graphs under the restrictions in REPRODUCE.md.
 

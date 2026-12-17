@@ -1,0 +1,3 @@
+PASS: TeX and both HTML cycles, corner labels and old neighborhoods.
+p0 q1 p1 q0 p0 alpha = 5
+p0 p1 q0 q1 p0 alpha = 4

@@ -1,3 +1,7 @@
+# Revision 1.1 · 17 December 2026
+
+See [the correction](../ERRATUM.md). A fresh replay matched the original Lean log. The finite tests were rerun, and a source-level diagram check and a negative control were added. The original review below missed the diagram error.
+
 # Mathematical review and replay record
 
 **12 December 2026.** This AI-assisted review rederived the estimates, compared the definitions with the published paper, checked the public proof sources in a fresh build and tested the construction independently in Python. No substantive gap was found in the four stated conclusions. No external referee report is implied.
