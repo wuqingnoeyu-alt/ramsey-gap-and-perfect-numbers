@@ -256,16 +256,20 @@ on are at least three, so skipping a term cannot give twins.
 Including $R_1=1$ adds no pair.
 \end{proof}
 
-\paragraph{The four new vertices in isolation.}
-One can also obtain the step directly from Lemma~\ref{avoid}. For
-$b=t-1\ge3$, take any maximizer $H$ for $b$ and add a disjoint
-$K_{2,2}$. Connect the two vertices on side $i$ to $X_i$ and
-$\{x_i\}\cup D_i$, respectively. The two sets are independent and
-$B_0,B_1$ are disjoint, so the graph remains triangle-free. An
-independent set using two new vertices takes a whole side and thus
-misses its $B_i$ in $H$, leaving room for at most $b-1$ old vertices.
-With at most one new vertex the bound $b+1$ is immediate. This special
-case needs no edge minimization.
+\paragraph{A direct proof of the four-vertex step.}
+Let $b=t-1\ge3$ and let $H$ be any triangle-free graph on $R_t-1$
+vertices with $\al(H)\le b$. Since $2f(b)\ge6b-2>5b$, use
+Lemma~\ref{fork} to choose the edge and auxiliary vertices as above.
+Add four vertices forming the cycle $p_0q_1p_1q_0p_0$ without diagonals.
+For $i=0,1$, join $p_i$ to exactly $X_i$ in $H$ and $q_i$ to exactly
+$\{x_i\}\cup D_i$ in $H$. These neighborhoods are independent, and
+adjacent new vertices have disjoint old neighborhoods since
+$B_0\cap B_1=\varnothing$. Hence no triangle is created.
+An independent set uses at most two new vertices. If it uses two,
+they must be $p_i,q_i$ for some $i$, so its old vertices avoid $B_i$.
+Lemma~\ref{avoid} bounds their number by $b-1$. With at most one new
+vertex the total is at most $b+1$ as well. Thus the $R_t+3$ vertices
+contain no independent set of size $t+1$, proving $R_{t+1}\ge R_t+4$.
 
 \paragraph{Range.}
 The unrestricted extension of Theorem~\ref{main} to $t<4$ would be

@@ -12,6 +12,15 @@ $$
 
 This improves the additive term in the triangle case of [Xu, Xie and Radziszowski, Theorem 3](https://doi.org/10.1002/jgt.20038) by one in this range. The construction duplicates adjacent vertices while keeping their sets of neighbors in the other graph disjoint. Section 3 shows why the extra cross-edges for the remaining duplicates matter.
 
+## A self-contained proof of the four-vertex bound
+
+For $s\ge 4$, the two-page note proves $R(3,s+1)\ge R(3,s)+4$ directly. It includes a diagram and needs no results from the longer paper.
+
+* English · [PDF](paper/Ramsey-EN.pdf) · [HTML source](paper/Ramsey-EN.html)
+* 中文 · [PDF](paper/Ramsey-ZH.pdf) · [HTML 源文件](paper/Ramsey-ZH.html)
+
+The new vertices form a four-cycle. Its two opposite pairs are the only ways to choose two independent new vertices. Step 3 explains why either choice leaves room for at most $s-2$ old vertices. The article gives the shorter argument on page 4.
+
 ## Consequences
 
 * Setting $s=2$ gives $R(3,t+1)-R(3,t)\ge 4$ for every $t\ge4$.
