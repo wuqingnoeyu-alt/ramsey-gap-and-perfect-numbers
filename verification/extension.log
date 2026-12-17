@@ -1,0 +1,6 @@
+4 all eligible 4 [4, 0]
+5 all eligible 155 [135, 20]
+6 all eligible 4081 [3304, 777]
+7 all eligible 119070 [90337, 28733]
+8 alpha<=3 17640 [8488, 9152]
+PASS: induced subgraph, symmetry, no loops or triangles, independence bound.

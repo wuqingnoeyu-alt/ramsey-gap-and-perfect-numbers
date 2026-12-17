@@ -2,7 +2,11 @@
 
 **[Read the paper (PDF)](paper/ramsey.pdf)** · [LaTeX](paper/ramsey.tex) · [Lean statements](lean/Statements.lean) · [Reproduce](REPRODUCE.md) · [Audit](verification/AUDIT.md)
 
-Research preprint, 12 December 2026 · Released by [wuqingnoeyu-alt](https://github.com/wuqingnoeyu-alt)
+[Zifan Yang](https://orcid.org/0009-0001-5215-9481) · Research preprint · Revised 17 December 2026
+
+This archive builds on [the repository snapshot](https://github.com/wuqingnoeyu-alt/ramsey-gap-and-perfect-numbers/tree/22a37ede945cfa1360321d699e4ce4d88ecdd113). The article and source in paper/ramsey.pdf and paper/ramsey.tex are the revised versions. The two short notes retain the repository username. The Lean files and archived Lean replay are unchanged.
+
+A [contemporaneous proof](https://itsdavis.com/solved-conjectures/results/erdos-544-ramsey-gaps/) also gives the consecutive gap of four. Page 5 compares the two constructions and gives an induced extension with a diagram. This separate proposition is outside the Lean formalization. The finite checks in verification/extension.py cover 140,950 labeled graphs under the restrictions in REPRODUCE.md.
 
 For integers $2 \le s \le t$ with $t \ge 4$, the paper proves
 
@@ -19,7 +23,7 @@ For $s\ge 4$, the two-page note proves $R(3,s+1)\ge R(3,s)+4$ directly. It inclu
 * English · [PDF](paper/Ramsey-EN.pdf) · [HTML source](paper/Ramsey-EN.html)
 * 中文 · [PDF](paper/Ramsey-ZH.pdf) · [HTML 源文件](paper/Ramsey-ZH.html)
 
-The new vertices form a four-cycle. Its two opposite pairs are the only ways to choose two independent new vertices. Step 3 explains why either choice leaves room for at most $s-2$ old vertices. The article gives the shorter argument on page 4.
+The new vertices form a four-cycle. Its two opposite pairs are the only ways to choose two independent new vertices. Step 3 explains why either choice leaves room for at most $s-2$ old vertices. The article gives a direct argument on page 5.
 
 ## Consequences
 

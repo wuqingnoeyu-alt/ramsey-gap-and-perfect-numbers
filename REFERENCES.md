@@ -8,11 +8,17 @@
 4. R. Zhu, X. Xu and S. P. Radziszowski (2016), [A small step forwards on the Erdős–Sós problem concerning the Ramsey numbers R(3,k)](https://doi.org/10.1016/j.dam.2016.06.003), Discrete Appl. Math. 214, 216–221. [Preprint](https://arxiv.org/abs/1507.01133). Corollary 6 gives the four-vertex increase when a non-bicritical extremal graph exists. Their related unconditional bound involves a complete graph with one edge deleted.
 5. S. P. Radziszowski, [Small Ramsey Numbers](https://doi.org/10.37236/21), Electronic J. Combin., DS1, [revision 18](https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf), 24 April 2026, p. 12, items (e), (g), (h). The survey records the general step of three and the shared-subgraph bounds. For the two asymptotic questions see also [Erdős problem 544](https://www.erdosproblems.com/544).
 
-## Search record, 12 December 2026
+6. Solved Conjectures, curated by Cinna Davis and OpenAI Codex, [Erdős–Sós on gaps between triangle Ramsey numbers](https://itsdavis.com/solved-conjectures/results/erdos-544-ramsey-gaps/) · [proof](https://itsdavis.com/solved-conjectures/results/erdos-544-ramsey-gaps/proof/) · [attribution](https://itsdavis.com/solved-conjectures/results/erdos-544-ramsey-gaps/review/) · [project history](https://github.com/1337isnot1337/solved-conjectures/issues/1486). Accessed 17 December 2026. The project credits OpenAI Codex for the four-cycle rule and unconditional argument dated 12 December 2026.
+
+## Update, 17 December 2026
+
+Reference 6 proves the same consecutive lower bound throughout the stated range. It uses replacement by the Wagner graph in the presence of a four-cycle and a separate construction otherwise. Our page 5 adds four vertices and keeps every adjacency and nonadjacency of the old graph. The overlapping numerical claim is the specialization at s = 2. The general two-parameter theorem and the deduction about Ramsey-perfect numbers are proved here without invoking that project. No claim of priority or exhaustive novelty search is intended.
+
+## Earlier search record, 12 December 2026
 
 We compared the primary statements above and searched the public web and indexed arXiv text using variants of “Ramsey twins”, “Ramsey-perfect”, “chromatic gap”, “consecutive Ramsey numbers”, “Erdős–Sós”, “triangle Ramsey numbers”, “R(3,s+t-1)”, “R(3,k+1) − R(3,k)”, “composition”, “additive lower bounds” and the authors' names. Searches also targeted public GitHub and Zenodo results.
 
-No earlier proof of the same or stronger general inequality, unconditional four-step bound throughout this range, or full resolutions of these two conjectures was identified in the material examined. Known individual values can give larger gaps. Bounds on the overall growth of the sequence do not by themselves control every successive difference. Unindexed manuscripts, recent work, alternative terminology and unpublished results may be missed. This search does not establish priority or certify current open-problem status.
+That initial search missed the contemporaneous work described above. Known individual values can give larger gaps. Bounds on the overall growth of the sequence do not by themselves control every successive difference. Unindexed manuscripts, recent work, alternative terminology and unpublished results may be missed. This search does not establish priority or certify current open-problem status.
 
 ## Logical dependencies
 

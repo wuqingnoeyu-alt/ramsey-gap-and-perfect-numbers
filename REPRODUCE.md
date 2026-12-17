@@ -1,6 +1,6 @@
 # Reproduction
 
-Run the commands below from the repository root using Bash on Linux. The checked environment used x86-64 Linux, Git, Python 3.12.16 (standard library only), Lean 4.35.0-rc2 and Tectonic 0.17.0. Use Python 3.10 or later. The initial setup needs internet access.
+Run the commands below from the repository root using Bash on Linux. The original archive used x86-64 Linux, Git, Python 3.12.16 (standard library only), Lean 4.35.0-rc2 and Tectonic 0.17.0. Use Python 3.10 or later. The initial setup needs internet access.
 
 ## 1. Check the downloaded files
 
@@ -43,13 +43,24 @@ diff -u verification/examples.log "$out/examples.log"
 
 The first two log lines identify Mathlib and Lean. The version line may vary by platform. The script checks the revision, tracked working tree, toolchain and source inventory, then compiles each local module with warnings as errors in a new temporary directory. It generates a Lean audit for all 46 top-level theorem declarations in this source layout and checks every dependency report. The two output comparisons should be empty. The finite tests can also run alone without Lean.
 
-## 4. Build the article
+## 4. Finite checks for the induced extension (page 5)
+
+Run Python 3.10+ without -O. No external packages are needed.
+
+```bash
+python3 verification/extension.py > /tmp/ramsey-extension-$$.log
+diff -u verification/extension.log /tmp/ramsey-extension-$$.log
+```
+
+For orders 4 to 7, test all labeled triangle-free graphs with a vertex of degree at least three. At order 8 additionally require independence number at most three. Each graph uses one deterministic choice of neighbors. The two counts are the direct and switched choices of the edge, respectively. These checks do not establish the universal proposition. For this revision the Python examples and extension checks were run; the Lean log is from the original repository replay.
+
+## 5. Build the article
 
 ```bash
 build="$(mktemp -d)"
 cp paper/ramsey.tex "$build/"
-(cd "$build" && SOURCE_DATE_EPOCH=1797033600 tectonic ramsey.tex)
+(cd "$build" && pdflatex -halt-on-error ramsey.tex && pdflatex -halt-on-error ramsey.tex && pdflatex -halt-on-error ramsey.tex)
 pdfinfo "$build/ramsey.pdf"
 ```
 
-Tectonic fetches any missing TeX resources on first use. The bibliography is embedded in the source. The release has six A4 pages. Different fonts, engines or resource bundles can change PDF bytes. The checksum in step 1 applies to the supplied PDF.
+Use TeX Live with Latin Modern, AMS packages, geometry, booktabs, xcolor, microtype and hyperref. The bibliography and diagram are embedded. The supplied revision has seven A4 pages. PDF bytes can vary with fonts, timestamps and engine versions.

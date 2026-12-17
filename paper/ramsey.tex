@@ -2,7 +2,7 @@
 \usepackage[margin=28mm,top=27mm,bottom=29mm]{geometry}
 \usepackage{xcolor,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
 \usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
-\hypersetup{pdftitle={An Improved Composition Bound for Triangle Ramsey Numbers and Applications to Two Conjectures on the Chromatic Gap},pdfauthor={wuqingnoeyu-alt}}
+\hypersetup{pdftitle={An Improved Composition Bound for Triangle Ramsey Numbers and Applications to Two Conjectures on the Chromatic Gap},pdfauthor={Zifan Yang}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -21,9 +21,11 @@
 Ramsey Numbers and Applications to Two\\[3pt]
 Conjectures on the Chromatic Gap\par}
 \medskip
-{\large \href{\repo}{wuqingnoeyu-alt}}\par
+{\large Zifan Yang}\enspace$\cdot$\enspace
+\href{https://orcid.org/0009-0001-5215-9481}{ORCID 0009-0001-5215-9481}\par
 \smallskip
-{\small Research preprint \enspace$\cdot$\enspace 12 December 2026}
+{\small Preprint \enspace$\cdot$\enspace 12 December 2026
+\enspace$\cdot$\enspace Revised 17 December 2026}
 \end{center}
 
 \begin{abstract}
@@ -31,14 +33,13 @@ For $2\le s\le t$ and $t\ge4$ we prove
 \[
  R(3,s+t-1)\ge R(3,s)+R(3,t)+s-1.
 \]
-The construction duplicates the endpoints of an edge and $s-2$ further
-vertices in the smaller graph. Two disjoint bipartite sets in the larger
-graph control the endpoints. An extra adjacency rule allows the remaining
-duplicates to be counted even when $s=t$. Taking $s=2$ gives a gap of at
-least four from $R(3,4)$ onwards. We deduce that the only Ramsey twins
-are $\{3,6\}$ and $\{6,9\}$ and that $10$ is the unique Ramsey-perfect
-number. These results give affirmative answers to Conjectures 3.24 and
-3.23 of Gy\'arf\'as, Seb\H{o} and Trotignon. Lean proofs accompany the paper.
+This improves the additive term in the triangle case of the bound of
+Xu, Xie and Radziszowski by one. We duplicate both endpoints of an edge
+and assign disjoint sets of neighbors to the two pairs of copies.
+Taking $s=2$ gives $R(3,t+1)-R(3,t)\ge4$. We deduce that the only
+Ramsey twins are $\{3,6\}$ and $\{6,9\}$ and the only Ramsey-perfect
+number is $10$, answering Conjectures 3.24 and 3.23 of Gy\'arf\'as,
+Seb\H{o} and Trotignon. Lean proofs accompany these results.
 \end{abstract}
 
 \section{The bound and its context}
@@ -58,20 +59,22 @@ For integers $1\le a\le b$ with $b\ge3$,
 Equivalently, $R_{s+t-1}\ge R_s+R_t+s-1$ for $2\le s\le t$, $t\ge4$.
 \end{theorem}
 
-In the triangle case, Theorem~3 of Xu, Xie and Radziszowski
-\cite{XXR} gives the additive term $s-2$. Their common induced subgraph
-must then be independent. The related Theorem~3 of Xu, Shao and
-Radziszowski \cite{XSR} requires forbidden clique order at least four.
-Here we can duplicate adjacent vertices because we arrange disjoint
-cross-neighborhoods for their two classes. This gains one vertex over
-the stated triangle bound.
+For triangles, Theorem~3 of Xu, Xie and Radziszowski \cite{XXR}
+gives the additive term $s-2$. Their shared induced subgraph must
+be independent. Here the duplicated vertices may include an edge.
+Theorem~3 of Xu, Shao and Radziszowski \cite{XSR} concerns forbidden
+cliques of order at least four.
 
-For $s=2$ the gain yields $R_{t+1}\ge R_t+4$. Zhu, Xu and Radziszowski
-\cite[Corollary~6]{ZXR} obtained this step assuming some extremal graph is not bicritical.
-Here bicritical means that deleting any edge increases the independence
-number and adding any missing edge creates a triangle. Our argument
-also handles the case where every extremal graph is bicritical. A constant lower bound leaves both the divergence
-and the sublinearity questions of Erd\H{o}s and S\'os undecided
+For the case $s=2$, Zhu, Xu and Radziszowski \cite[Corollary~6]{ZXR} obtained
+the four-vertex increase assuming some extremal graph is not
+bicritical. A graph is bicritical here if deleting any edge increases
+its independence number and adding any missing edge creates a triangle.
+Our bound requires neither condition.
+
+A contemporaneous proof in the \emph{Solved Conjectures} project
+\cite{Davis} also gives the unconditional gap of four. Section~4
+compares the constructions. Neither the divergence nor the sublinearity
+question of Erd\H{o}s and S\'os follows from a constant lower bound
 \cite{ZXR,Survey}.
 
 \newpage
@@ -130,7 +133,7 @@ $D_0\cap D_1=\varnothing$, where $D_i=L\cap N(w_i)$.
 \end{lemma}
 \begin{proof}
 Take a maximum independent set $A$ and put $B=V(H)\setminus A$.
-Every vertex of $B$ meets $A$ by an edge. At most $|A|$ vertices have
+Every vertex of $B$ meets $A$ by an edge. At most $|A|$ vertices of $B$ have
 exactly one neighbor there. Indeed, two with the same unique neighbor
 could replace it, since they cannot be adjacent. If all degrees were at
 most two, counting the edges between the sets would give
@@ -160,14 +163,14 @@ If an independent set $U$ in $H$ misses $B_i$, then $|U|+1\le b$.
 \begin{proof}
 If $x_{\bar i}\notin U$, add $x_i$. Otherwise remove $x_{\bar i}$.
 The remaining vertices lie in $L\setminus D_i$, since they avoid $X_i$
-and cannot neighbor $x_{\bar i}$. Choose $j$ such that $w_i\in X_j$.
+and cannot neighbor $x_{\bar i}$. Choose $j$ such that $w_i\in X_j$; $j$ need not equal $i$.
 Add both $w_i$ and $x_{\bar j}$. These are distinct nonadjacent
 neighbors of $x_j$. Neither belongs to the remaining set or has a
 neighbor in it. The net increase is one in both cases.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-Choose disjoint edge-minimal maximizers $K,H$ for $a,b$ as in Section~2.
+Choose disjoint graphs $K,H$ of orders $f(a),f(b)$ as in Section~2.
 Since $2f(b)\ge6b-2>5b$, Lemma~\ref{fork} applies to $H$.
 In $K$ choose an edge $u_0u_1$ and $a-1$ independent vertices
 $y_1,\ldots,y_{a-1}$ nonadjacent to both ends. For the chosen root
@@ -175,9 +178,9 @@ edge of $H$ the same deletion argument supplies $b-1$ independent
 vertices in $L$. Select $a-1$ of these and call them $z_1,\ldots,z_{a-1}$.
 
 Replace each $u_i$ and each $y_j$ by two nonadjacent copies. Leave all
-other classes single. Join two classes completely precisely when their
+other vertices single. Join two classes completely precisely when their
 originals are adjacent in $K$. Keep $H$ unchanged. The entire list of
-cross-edges is given by the following neighborhoods in $H$.
+cross-edges is given below. Single vertices have no neighbors in $H$.
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -256,20 +259,10 @@ on are at least three, so skipping a term cannot give twins.
 Including $R_1=1$ adds no pair.
 \end{proof}
 
-\paragraph{A direct proof of the four-vertex step.}
-Let $b=t-1\ge3$ and let $H$ be any triangle-free graph on $R_t-1$
-vertices with $\al(H)\le b$. Since $2f(b)\ge6b-2>5b$, use
-Lemma~\ref{fork} to choose the edge and auxiliary vertices as above.
-Add four vertices forming the cycle $p_0q_1p_1q_0p_0$ without diagonals.
-For $i=0,1$, join $p_i$ to exactly $X_i$ in $H$ and $q_i$ to exactly
-$\{x_i\}\cup D_i$ in $H$. These neighborhoods are independent, and
-adjacent new vertices have disjoint old neighborhoods since
-$B_0\cap B_1=\varnothing$. Hence no triangle is created.
-An independent set uses at most two new vertices. If it uses two,
-they must be $p_i,q_i$ for some $i$, so its old vertices avoid $B_i$.
-Lemma~\ref{avoid} bounds their number by $b-1$. With at most one new
-vertex the total is at most $b+1$ as well. Thus the $R_t+3$ vertices
-contain no independent set of size $t+1$, proving $R_{t+1}\ge R_t+4$.
+The gap estimate alone suffices for the classification of twins.
+The proof for Ramsey-perfect numbers below uses the full
+two-parameter inequality: in the last comparison, even a loss of
+one vertex would no longer force equality.
 
 \paragraph{Range.}
 The unrestricted extension of Theorem~\ref{main} to $t<4$ would be
@@ -277,6 +270,77 @@ false. At $(s,t)=(2,2)$ it requires $6\ge7$, and at $(2,3)$ it
 requires $9\ge10$.
 
 \newpage
+\subsection*{Adding four vertices while preserving the original graph}
+The following construction proves the gap estimate directly. In
+particular, no minimization of the number of edges is needed.
+
+\medskip
+\noindent\textbf{Proposition.}
+\emph{Let $H$ be a triangle-free graph with a vertex of degree at least
+three. There exists a triangle-free graph $F$ containing $H$ as an
+induced subgraph with $|V(F)|=|V(H)|+4$ and
+$\al(F)\le\al(H)+1$.}
+
+\begin{proof}
+Set $b=\al(H)$. In Lemma~\ref{fork}, the inequality $2|V(H)|>5b$
+was used only to find a vertex with three distinct neighbors.
+Starting at such a vertex, the second paragraph of its proof gives
+$x_0,x_1,w_0,w_1$ directly. Use $X_i,D_i,B_i$ as in Section~3.
+Keep every edge and nonedge of $H$. Add four vertices forming the
+cycle $p_0q_1p_1q_0p_0$ without diagonals. For each $i=0,1$, join
+$p_i$ to exactly $X_i$ in $H$, and $q_i$ to exactly $\{x_i\}\cup D_i$.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(350,86)
+\put(120,14){\line(1,0){110}}\put(120,72){\line(1,0){110}}
+\put(120,14){\line(0,1){58}}\put(230,14){\line(0,1){58}}
+\put(120,14){\circle*{5}}\put(120,72){\circle*{5}}
+\put(230,14){\circle*{5}}\put(230,72){\circle*{5}}
+\put(128,58){$p_0$}\put(128,22){$q_0$}
+\put(211,58){$q_1$}\put(211,22){$p_1$}
+\multiput(82,14)(6,0){6}{\line(1,0){3}}
+\multiput(82,72)(6,0){6}{\line(1,0){3}}
+\multiput(235,14)(6,0){6}{\line(1,0){3}}
+\multiput(235,72)(6,0){6}{\line(1,0){3}}
+\put(6,61){\framebox(72,22){$X_0$}}
+\put(6,3){\framebox(72,22){$\{x_0\}\cup D_0$}}
+\put(272,61){\framebox(72,22){$\{x_1\}\cup D_1$}}
+\put(272,3){\framebox(72,22){$X_1$}}
+\end{picture}\\
+{\small Each dashed line denotes all edges to the indicated set in $H$.}
+\end{center}
+
+Each new vertex has an independent set of old neighbors. Adjacent
+new vertices have their old neighbors in disjoint sets $B_0$ and
+$B_1$. These facts rule out triangles with one or two new vertices,
+respectively. The four-cycle itself contains no triangle.
+
+An independent set uses at most two new vertices. With at most one
+its size is at most $b+1$. With two, it must contain either
+$\{p_0,q_0\}$ or $\{p_1,q_1\}$. For the pair $\{p_i,q_i\}$, all old
+vertices selected avoid $B_i$. The proof of Lemma~\ref{avoid} uses only these sets and $\al(H)\le b$, so it bounds their number
+by $b-1$, so the total is at most $(b-1)+2=b+1$.
+\end{proof}
+
+\paragraph{Ramsey consequence.}
+Let $b=t-1\ge3$. Take a triangle-free graph on $R_t-1=f(b)$
+vertices with independence number at most $b$. Since $2f(b)>5b$ by
+Lemma~\ref{sizes}, the first paragraph of the proof of Lemma~\ref{fork}
+gives a vertex of degree at least three. The proposition yields
+$R_t+3$ vertices with no triangle or independent set of size $t+1$.
+Thus $R_{t+1}\ge R_t+4$.
+
+\paragraph{Comparison with contemporaneous work.}
+Under the same degree hypothesis, \cite{Davis} obtains the same
+order and independence bounds. Its proof replaces a four-cycle by
+the eight-vertex Wagner graph when one is present, and uses a separate
+construction otherwise. Our extension preserves $H$ as an induced
+subgraph in both cases. The common Ramsey consequence is the $s=2$
+case of Theorem~\ref{main}. We make no priority claim.
+
+\newpage
+\subsection*{Ramsey-perfect numbers}
 For $n\ge1$ put $h(n)=\min\{\al(G):G\text{ triangle-free of order }n\}$.
 The threshold identity gives, for $p\ge1$,
 \begin{equation}\label{inverse}
@@ -314,7 +378,7 @@ Corollary~\ref{twins}. Only $9$ gives even $n$.
 \end{proof}
 
 \section{Scope of the formal verification}
-The accompanying \href{\repo/tree/main/lean}{Lean sources} define
+The accompanying \href{\repo/tree/22a37ede945cfa1360321d699e4ce4d88ecdd113/lean}{Lean sources} define
 triangle-freeness and independent sets on Mathlib simple graphs.
 The extremal function is a bounded finite maximum. The theorem
 \code{canonical} proves its upper bound and attainment, and
@@ -330,13 +394,19 @@ The proofs use Lean 4.35.0-rc2 and a pinned Mathlib revision. The
 axiom audit permits only propositional extensionality, classical
 choice and quotient soundness. No numerical Ramsey table is assumed.
 The historical comparisons, correspondence to the published wording,
-additional direct proof of the four-vertex step and example without
+induced-extension proposition on page~5 and example without
 the extra adjacencies are discussed on paper only.
 
 \newpage
 \section*{Research and AI disclosure}
-This preprint is released under the GitHub handle shown on the title
-page. AI systems contributed substantially to developing the graph
+The \href{\repo/tree/22a37ede945cfa1360321d699e4ce4d88ecdd113}{source repository}
+records the earlier manuscript and the Lean development.
+The supplementary archive contains the revised source, the proof files,
+the pinned toolchain and library revisions, and the archived verification
+logs. The direct extension on page~5 is a paper proof. The Lean proof of
+the numerical gap instead specializes Theorem~\ref{main}.
+
+AI systems contributed substantially to developing the graph
 construction, deriving and checking the proofs, writing the Lean
 formalization, searching the literature and preparing the English text.
 The verification record is a computational replay and an AI-assisted
@@ -375,5 +445,14 @@ A small step forwards on the Erd\H{o}s--S\'os problem concerning
 the Ramsey numbers $R(3,k)$,
 \emph{Discrete Appl. Math.} \textbf{214} (2016), 216--221.
 \doi{10.1016/j.dam.2016.06.003}.
+
+\bibitem{Davis}
+\emph{Solved Conjectures}, curated by Cinna Davis and OpenAI Codex,
+\href{https://itsdavis.com/solved-conjectures/results/erdos-544-ramsey-gaps/}{Erd\H{o}s--S\'os on gaps between triangle Ramsey numbers}.
+\href{https://itsdavis.com/solved-conjectures/results/erdos-544-ramsey-gaps/proof/}{Proof: Four more vertices for one more independent vertex}.
+The \href{https://itsdavis.com/solved-conjectures/results/erdos-544-ramsey-gaps/review/}{project attribution}
+credits OpenAI Codex for the four-cycle rule and unconditional argument,
+12 December 2026. Online research note, accessed 17 December 2026.
+\url{https://itsdavis.com/solved-conjectures/results/erdos-544-ramsey-gaps/}.
 \end{thebibliography}
 \end{document}
