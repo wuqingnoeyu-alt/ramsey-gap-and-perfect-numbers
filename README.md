@@ -6,7 +6,7 @@
 
 **Version 1.1 · [Correction and counterexample](ERRATUM.md)** — Please replace the earlier four-cycle diagram and the order of its vertices on page 5 and in both short notes. The composition theorem and its Lean proof are unchanged.
 
-[All Zenodo versions](https://doi.org/10.5281/zenodo.25311490) · [Download the corrected supplement](paper/Ramsey-Supplement.zip)
+[Zenodo v1.1 · DOI 10.5281/zenodo.25314089](https://doi.org/10.5281/zenodo.25314089) · [All Zenodo versions](https://doi.org/10.5281/zenodo.25311490) · [Download the corrected supplement](paper/Ramsey-Supplement.zip)
 
 This archive builds on [the repository snapshot](https://github.com/wuqingnoeyu-alt/ramsey-gap-and-perfect-numbers/tree/22a37ede945cfa1360321d699e4ce4d88ecdd113). The article and source in paper/ramsey.pdf and paper/ramsey.tex are the revised versions. The two short notes are signed by Zifan Yang. The Lean sources are unchanged. A fresh replay reproduced the archived log byte for byte.
 
